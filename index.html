@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wezux D. Vale • Frontend Developer & AI Builder</title>
+    <meta name="description" content="Wezux D. Vale – Frontend developer replacing repetitive work with AI to focus on hard problems.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/297334726?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #060606;
+            --surface: #0f0f0f;
+            --surface-2: #171717;
+            --surface-3: #1e1e1e;
+            --text: #f1f1f1;
+            --text-secondary: #a0a0a0;
+            --accent: #8b5cf6;
+            --accent-glow: rgba(139, 92, 246, 0.45);
+            --accent-2: #c4b5fd;
+            --border: rgba(255, 255, 255, 0.06);
+            --radius: 20px;
+            --radius-sm: 14px;
+            --radius-lg: 32px;
+            --transition: 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            --shadow-lg: 0 30px 60px rgba(0, 0, 0, 0.55);
+            --shadow-glow: 0 0 70px var(--accent-glow);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+
+        .bg-aura {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+        }
+        .bg-aura .orb {
+            position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.1;
+            animation: floatOrb 24s infinite ease-in-out;
+        }
+        .bg-aura .orb:nth-child(1) { width: 800px; height: 800px; background: #8b5cf6; top: -20%; left: -10%; }
+        .bg-aura .orb:nth-child(2) { width: 600px; height: 600px; background: #7c3aed; bottom: -15%; right: -10%; animation-delay: -10s; }
+        .bg-aura .orb:nth-child(3) { width: 400px; height: 400px; background: #3b82f6; top: 60%; left: 50%; animation-delay: -18s; opacity: 0.05; }
+
+        @keyframes floatOrb {
+            0%,100% { transform: translate(0,0) scale(1); }
+            33% { transform: translate(90px,-70px) scale(1.15); }
+            66% { transform: translate(-60px,80px) scale(0.9); }
+        }
+
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 16px 0; transition: all 0.3s ease;
+        }
+        .nav.scrolled {
+            background: rgba(8,8,8,0.85); backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px); border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 10px 0;
+        }
+        .nav-inner {
+            max-width: 1240px; margin: 0 auto; padding: 0 28px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.5rem;
+            letter-spacing: -0.02em; color: #fff; text-decoration: none;
+        }
+        .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+        .nav-links a {
+            color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;
+            font-weight: 500; transition: color 0.3s; position: relative;
+        }
+        .nav-links a:hover { color: #fff; }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px; background: var(--accent);
+            transition: width 0.3s ease; border-radius: 2px;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--accent); color: #fff !important; padding: 10px 26px;
+            border-radius: 50px; font-weight: 600; transition: all 0.3s; letter-spacing: 0.02em;
+        }
+        .nav-cta:hover { background: #7c3aed; box-shadow: 0 8px 28px var(--accent-glow); transform: translateY(-2px); }
+        .nav-cta::after { display: none !important; }
+
+        .hero {
+            position: relative; width: 100%; padding-top: 120px;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .banner-wezux {
+            width: 100%; max-width: 1200px; margin: 0 auto;
+            background: #000; border-radius: var(--radius-lg);
+            aspect-ratio: 1200 / 400; display: flex; align-items: center; justify-content: center;
+            box-shadow: var(--shadow-lg); overflow: hidden; position: relative;
+            background-image: radial-gradient(circle at 30% 40%, rgba(139,92,246,0.2) 0%, transparent 60%),
+            radial-gradient(circle at 70% 60%, rgba(196,181,253,0.15) 0%, transparent 50%);
+        }
+        .banner-text {
+            font-family: 'Orbitron', sans-serif; font-size: clamp(3rem, 8vw, 7.5rem);
+            font-weight: 900; letter-spacing: 0.05em;
+            background: linear-gradient(135deg, #e0d4ff, #a78bfa, #8b5cf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 35px rgba(139,92,246,0.7));
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes textGlow {
+            0% { filter: drop-shadow(0 0 20px rgba(139,92,246,0.4)); }
+            100% { filter: drop-shadow(0 0 60px rgba(196,181,253,0.9)); }
+        }
+
+        .pfp-container {
+            position: relative; z-index: 10; margin-top: -75px;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .pfp-ring {
+            position: relative; width: 150px; height: 150px; border-radius: 50%; padding: 6px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent));
+            animation: ringGlow 3s ease-in-out infinite; box-shadow: var(--shadow-glow);
+        }
+        @keyframes ringGlow {
+            0%,100% { box-shadow: 0 0 50px var(--accent-glow), 0 0 100px rgba(139,92,246,0.3); }
+            50% { box-shadow: 0 0 90px rgba(196,181,253,0.6), 0 0 150px rgba(139,92,246,0.5); }
+        }
+        .pfp-inner {
+            width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+            background: var(--surface-3); border: 4px solid var(--bg);
+        }
+        .pfp-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .creator-info { text-align: center; margin-top: 28px; z-index: 5; }
+        .creator-name {
+            font-family: 'Orbitron', sans-serif; font-size: 3.8rem;
+            font-weight: 700; letter-spacing: -0.04em; color: #fff;
+            text-shadow: 0 0 35px rgba(255,255,255,0.1);
+        }
+        .nickname {
+            font-size: 1.2rem; font-weight: 500; color: var(--accent-2);
+            margin-bottom: 10px; letter-spacing: 0.03em;
+        }
+        .creator-bio {
+            color: var(--text-secondary); max-width: 680px;
+            margin: 16px auto 0; font-size: 1.15rem; line-height: 1.8; padding: 0 16px;
+        }
+
+        .section-label {
+            text-align: center; font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 0.18em; color: var(--text-secondary); margin-bottom: 28px; font-weight: 600;
+        }
+
+        .skills-section {
+            max-width: 800px; margin: 60px auto 0; padding: 0 24px; text-align: center;
+        }
+        .skill-tags {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 24px;
+        }
+        .skill-tag {
+            background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.25);
+            color: #d8ccff; padding: 8px 20px; border-radius: 50px;
+            font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em;
+            transition: all 0.3s;
+        }
+        .skill-tag:hover { background: rgba(139,92,246,0.2); border-color: var(--accent); transform: translateY(-2px); }
+
+        .why-section {
+            max-width: 1050px; margin: 70px auto 0; padding: 0 24px;
+        }
+        .why-heading {
+            font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 700;
+            letter-spacing: -0.02em; color: #fff; margin-bottom: 44px; text-align: center;
+        }
+        .why-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+        }
+        .why-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 32px 24px; text-align: center; transition: all 0.4s;
+        }
+        .why-card:hover {
+            border-color: rgba(196,181,253,0.25); transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .why-icon { font-size: 2.4rem; color: var(--accent); margin-bottom: 18px; }
+        .why-title { font-weight: 600; font-size: 1.1rem; margin-bottom: 10px; color: #e2e2e2; }
+        .why-text { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.65; }
+
+        .repos-section {
+            max-width: 1150px; margin: 70px auto 0; padding: 0 24px;
+        }
+        .repos-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px;
+        }
+        .repo-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); padding: 20px 22px; display: flex;
+            align-items: center; gap: 14px; text-decoration: none; color: var(--text);
+            transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .repo-card:hover {
+            transform: translateY(-6px); border-color: rgba(196,181,253,0.3);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.6); background: #121212;
+        }
+        .repo-icon { font-size: 1.5rem; color: var(--accent); width: 36px; text-align: center; }
+        .repo-name {
+            font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .repo-arrow {
+            margin-left: auto; color: var(--text-secondary); font-size: 0.85rem;
+            transition: transform 0.3s, color 0.3s;
+        }
+        .repo-card:hover .repo-arrow { color: #fff; transform: translateX(5px); }
+
+        .credits-section {
+            max-width: 800px; margin: 70px auto 0; padding: 0 24px;
+            text-align: center; color: var(--text-secondary); font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.06); padding-top: 40px;
+        }
+        .credits-section p { margin-bottom: 8px; line-height: 1.6; }
+        .credits-section i { color: var(--accent); margin: 0 4px; }
+
+        .contact-highlight {
+            max-width: 620px; margin: 70px auto 80px; padding: 0 24px 40px;
+            text-align: center;
+        }
+        .contact-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 42px 38px; transition: all 0.4s;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+        }
+        .contact-card:hover { border-color: rgba(196,181,253,0.3); box-shadow: 0 25px 60px rgba(0,0,0,0.7); }
+        .contact-card .email-icon-big { font-size: 3.2rem; color: var(--accent); margin-bottom: 18px; }
+        .contact-card h3 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.6rem; margin-bottom: 10px; letter-spacing: -0.02em;
+        }
+        .contact-card .email-address {
+            font-size: 1.2rem; color: var(--accent-2); font-weight: 500;
+            word-break: break-all; text-decoration: none; transition: color 0.3s;
+        }
+        .contact-card .email-address:hover { color: #fff; text-decoration: underline; }
+        .copy-btn {
+            display: inline-block; margin-top: 22px; background: var(--surface-2);
+            border: 1px solid rgba(255,255,255,0.08); color: var(--text); padding: 12px 30px;
+            border-radius: 50px; cursor: pointer; font-size: 0.95rem; font-weight: 600;
+            transition: all 0.3s; letter-spacing: 0.02em;
+        }
+        .copy-btn:hover { background: var(--surface-3); border-color: rgba(196,181,253,0.3); }
+
+        .copy-toast {
+            position: fixed; bottom: 40px; left: 50%;
+            transform: translateX(-50%) translateY(100px); background: #22c55e;
+            color: #000; padding: 14px 30px; border-radius: 50px; font-weight: 600;
+            font-size: 1rem; z-index: 200; transition: transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275);
+            pointer-events: none;
+        }
+        .copy-toast.show { transform: translateX(-50%) translateY(0); }
+
+        .scroll-top {
+            position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px;
+            background: var(--accent); color: #fff; border: none; border-radius: 50%;
+            font-size: 1.3rem; cursor: pointer; opacity: 0; transform: scale(0.8);
+            transition: all 0.3s; z-index: 150; box-shadow: 0 8px 24px rgba(139,92,246,0.4);
+        }
+        .scroll-top.show { opacity: 1; transform: scale(1); }
+        .scroll-top:hover { background: #7c3aed; }
+
+        .footer {
+            text-align: center; padding: 50px 24px 40px; color: var(--text-secondary);
+            font-size: 0.9rem; z-index: 5; border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding-top: 100px; }
+            .pfp-ring { width: 120px; height: 120px; padding: 5px; }
+            .pfp-inner { border-width: 3px; }
+            .creator-name { font-size: 2.8rem; }
+            .repos-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { gap: 18px; }
+            .nav-links a { font-size: 0.85rem; }
+            .nav-cta { padding: 8px 18px; font-size: 0.8rem; }
+            .why-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .nav-links { gap: 10px; }
+            .nav-links a { font-size: 0.75rem; }
+            .nav-cta { padding: 7px 14px; font-size: 0.7rem; }
+            .creator-name { font-size: 2.2rem; }
+            .repos-grid { grid-template-columns: 1fr; }
+            .pfp-ring { width: 100px; height: 100px; }
+            .pfp-container { margin-top: -55px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-aura">
+        <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+    </div>
+
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">Wezux</a>
+            <ul class="nav-links">
+                <li><a href="#why">Why AI</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#repos">Repos</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://github.com/Ultimux-Wezux" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="banner-wezux">
+            <span class="banner-text">WEZUX</span>
+        </div>
+        <div class="pfp-container">
+            <div class="pfp-ring">
+                <div class="pfp-inner">
+                    <img src="https://avatars.githubusercontent.com/u/297334726?v=4" alt="Wezux D. Vale">
+                </div>
+            </div>
+        </div>
+        <div class="creator-info fade-up">
+            <h1 class="creator-name">Ultimux-Wezux</h1>
+            <p class="nickname">Wezux D. Vale</p>
+            <p class="creator-bio">
+                While people debate whether AI will replace developers, I'm busy replacing repetitive work with AI so I can solve harder problems.
+            </p>
+        </div>
+    </section>
+
+    <div class="skills-section fade-up" id="skills">
+        <p class="section-label">⚡ Core Skills</p>
+        <div class="skill-tags">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">AI-Assisted Development</span>
+            <span class="skill-tag">Frontend Architecture</span>
+        </div>
+    </div>
+
+    <section class="why-section fade-up" id="why">
+        <h2 class="why-heading">Why AI? What It Enables</h2>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3 class="why-title">Radical Efficiency</h3>
+                <p class="why-text">AI handles scaffolding, boilerplate, and repetitive patterns so I can build features at lightning speed without burning out.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3 class="why-title">Creative Amplification</h3>
+                <p class="why-text">With mundane tasks offloaded, my mind stays free for innovative UI/UX solutions and complex interaction design.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+                <h3 class="why-title">Tackling Hard Problems</h3>
+                <p class="why-text">Instead of wrestling with syntax, I solve the architectural and logic challenges that actually matter to users.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="repos-section fade-up" id="repos">
+        <p class="section-label">📁 Repositories</p>
+        <div class="repos-grid">
+            <a href="https://github.com/Ultimux-Wezux/BruteForce-Test-Lab" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-flask"></i></span>
+                <span class="repo-name">BruteForce-Test-Lab</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/Portfolio" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-briefcase"></i></span>
+                <span class="repo-name">Portfolio</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/Sandeep" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-code"></i></span>
+                <span class="repo-name">Sandeep</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/A-Love-In-Stone" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-heart"></i></span>
+                <span class="repo-name">A-Love-In-Stone</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/Starlit-Hearts" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-star"></i></span>
+                <span class="repo-name">Starlit-Hearts</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/Dice-Game" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-dice"></i></span>
+                <span class="repo-name">Dice-Game</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/3D-Cube" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-cube"></i></span>
+                <span class="repo-name">3D-Cube</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/Wezux-Rush" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-bolt"></i></span>
+                <span class="repo-name">Wezux-Rush</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/Wez-Realm" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-globe"></i></span>
+                <span class="repo-name">Wez-Realm</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/Big-Text" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-font"></i></span>
+                <span class="repo-name">Big-Text</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/Website-Template" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-file-code"></i></span>
+                <span class="repo-name">Website-Template</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/Project-Pong-Game" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-gamepad"></i></span>
+                <span class="repo-name">Project-Pong-Game</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+            <a href="https://github.com/Ultimux-Wezux/Project-Search-Engine" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <span class="repo-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <span class="repo-name">Project-Search-Engine</span>
+                <span class="repo-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+        </div>
+    </section>
+
+    <section class="credits-section fade-up">
+        <p><i class="fa-solid fa-code"></i> Hand-crafted & AI-assisted. Built with HTML, CSS & JavaScript.</p>
+        <p><i class="fa-solid fa-icons"></i> Icons by <strong>Font Awesome</strong> · <i class="fa-solid fa-font"></i> Fonts by <strong>Google Fonts</strong> (Orbitron + Inter)</p>
+        <p>No frameworks – just clean, performant code.</p>
+    </section>
+
+    <section class="contact-highlight fade-up" id="contact">
+        <div class="contact-card">
+            <div class="email-icon-big"><i class="fa-solid fa-paper-plane"></i></div>
+            <h3>Get In Touch</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 1rem;">
+                For collaborations, projects, or a conversation about AI & frontend:
+            </p>
+            <a href="mailto:drxwezux@gmail.com" class="email-address">drxwezux@gmail.com</a>
+            <br>
+            <button class="copy-btn" onclick="copyEmail()" title="Copy email to clipboard">
+                <i class="fa-regular fa-copy"></i> Copy Email Address
+            </button>
+        </div>
+    </section>
+
+    <div class="copy-toast" id="copyToast">✅ Email copied to clipboard!</div>
+    <button class="scroll-top" id="scrollTopBtn" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <footer class="footer">
+        <p>© 2026 Wezux D. Vale. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+            scrollTopBtn.classList.toggle('show', window.scrollY > 500);
+        });
+
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        function copyEmail() {
+            const email = 'drxwezux@gmail.com';
+            navigator.clipboard.writeText(email).then(() => {
+                const toast = document.getElementById('copyToast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2200);
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = email;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                const toast = document.getElementById('copyToast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2200);
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
